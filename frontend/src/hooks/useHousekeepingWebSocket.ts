@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 
-const WS_URL = 'ws://localhost:8000/api/v1/ws/housekeeping'
+const WS_URL = `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/api/v1/ws/housekeeping`
 const RECONNECT_DELAY_MS = 3000
 
 export interface HkNotification {
