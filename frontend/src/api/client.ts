@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api/v1',
+  baseURL: '/api/v1',
 })
 
 // Attach JWT to every request
@@ -29,7 +29,7 @@ api.interceptors.response.use(
 export function openPrintPage(path: string) {
   const token = localStorage.getItem('token')
   if (!token) return
-  const url = `http://localhost:8000/api/v1${path}?token=${encodeURIComponent(token)}`
+  const url = `/api/v1${path}?token=${encodeURIComponent(token)}`
   window.open(url, '_blank')
 }
 
