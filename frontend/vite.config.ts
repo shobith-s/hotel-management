@@ -22,6 +22,7 @@ export default defineConfig({
       workbox: {
         // Precache all built assets (JS, CSS, HTML, fonts)
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Network-first for API reads — serve fresh data when online, cached when offline
         runtimeCaching: [
           {
